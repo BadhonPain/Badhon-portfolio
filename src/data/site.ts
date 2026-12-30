@@ -1,3 +1,5 @@
+import { contactConfig, contactSocialLinks } from "@/data/contact";
+
 export type SocialLink = {
   label: string;
   href: string;
@@ -19,8 +21,9 @@ export const siteConfig: SiteConfig = {
   shortName: "Badhon",
   title: "Badhon Pain",
   description: "Personal portfolio website.",
-  // TODO: Add a verified public email address when approved.
-  email: undefined,
-  // TODO: Add verified public profile URLs (e.g. GitHub, LinkedIn) when available.
-  socialLinks: [],
+  email: contactConfig.email,
+  socialLinks: contactSocialLinks.map((link) => ({
+    label: link.label,
+    href: link.href,
+  })),
 };
