@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Badhon Pain — Portfolio
 
-## Getting Started
+A dark-first, responsive personal portfolio presenting Badhon Pain's software projects, technical interests, problem-solving journey, and verified achievements.
 
-First, run the development server:
+## Product direction
+A hybrid of:
+- Minimal engineering-focused visual design
+- Bento-grid project and information layouts
+- Subtle terminal-inspired interactions
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+The portfolio should feel polished and credible, not gimmicky. Content accuracy, accessibility, performance, and maintainability take priority over visual effects.
+
+## Current stack
+The project was initialized with Next.js, React, TypeScript, Tailwind CSS, and the App Router. Additional packages may include Motion, Lucide React, React Hook Form, Zod, and Prettier. **Always inspect `package.json` to confirm actual installed packages and versions.**
+
+## Project structure
+```text
+badhon-portfolio/
+├── public/
+├── requirements/
+├── src/
+│   └── app/
+├── AGENTS.md
+├── README.md
+├── package.json
+└── ...
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local development
+Use the package scripts present in `package.json`. Typical commands are:
+```bash
+npm run dev
+npm run lint
+npm run build
+```
+A `typecheck` script may be configured as `tsc --noEmit`. Do not assume a script exists without checking.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Requirements
+Read `AGENTS.md` and the relevant documents in `requirements/` before implementing work. Build one milestone at a time and use a feature branch for each independently reviewable change.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Content integrity
+No personal details, project outcomes, awards, ratings, work experience, or numerical claims may be invented. Use TODO placeholders where verified information has not yet been provided.
