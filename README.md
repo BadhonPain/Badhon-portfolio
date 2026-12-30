@@ -1,136 +1,81 @@
-# Badhon Pain — Portfolio
+# Badhon Pain — Personal Portfolio
 
-A dark-first, single-page personal portfolio for Badhon Pain, built with Next.js App Router. It presents verified projects, academic background, skills, engineering journey, and contact information.
+**A personal space to showcase my engineering journey, projects, and technical writing.**
 
-## Tech stack
+🌐 **Portfolio:** [badhon-portfolio-liard.vercel.app](https://badhon-portfolio-liard.vercel.app/)
 
-- **Framework:** Next.js (App Router) + React + TypeScript
-- **Styling:** Tailwind CSS v4
-- **Icons:** Lucide React
-- **Motion:** Motion (`motion/react`) for subtle UI animations
-- **Tooling:** ESLint, Prettier, TypeScript
+I'm **Badhon Pain**, a Computer Science and Engineering undergraduate at the Bangladesh University of Engineering and Technology (BUET), passionate about software engineering, problem-solving, and building meaningful software.
 
-See `package.json` for the exact installed versions and scripts.
+This portfolio brings together my projects, technical interests, academic journey, and experiences as I continue growing as an engineer.
 
-## Project structure
+## What You'll Find Here
 
-```text
-src/
-  app/                 # App Router routes, layout, metadata routes
-  components/          # UI, layout, section, and feature components
-  data/                # Typed content/config (site, contact, projects, etc.)
-  lib/                 # Small shared utilities
-public/                # Static assets (images/icons)
-requirements/          # Product/implementation requirements
-```
+- **About Me** — My background, education, interests, and engineering philosophy.
+- **Projects** — Software applications, academic projects, and experiments I've worked on.
+- **Skills** — Technologies and tools I'm familiar with, along with areas I'm currently exploring.
+- **Engineering Journey** — My learning progress, experiences, and development as a software engineer.
+- **Blog** — Technical articles, programming concepts, problem-solving insights, and reflections from my learning journey.
+- **Contact** — Ways to connect with me professionally.
 
-## Local development
+## Featured Projects
 
-Install dependencies and start the dev server:
+A few projects that represent my development journey:
 
-```bash
-npm install
-npm run dev
-```
+- **[EcoSync](https://github.com/BadhonPain/EcoSync)** — A role-based waste management platform.
+- **[WedPlan](https://github.com/BadhonPain/WedPlan-client)** — A wedding services marketplace.
+- **[BookNook](https://github.com/BadhonPain/BookNook-client)** — A neighborhood library platform.
+- **[Loge Achi](https://github.com/BadhonPain/Loge_Achi_dot_com)** — A full-stack e-commerce marketplace.
 
-Open `http://localhost:3000`.
+Explore the portfolio for more projects and details.
 
-## Scripts
+## Writing a Blog Article
 
-```bash
-npm run dev          # Start development server
-npm run lint         # Run ESLint
-npm run typecheck    # Run TypeScript checks (tsc --noEmit)
-npm run format       # Format with Prettier
-npm run format:check # Check formatting
-npm run build        # Create production build
-npm run start        # Start production server
-```
+The blog is designed around a simple, repository-based writing workflow. Articles are written in **MDX**, so new posts can be added without modifying the application's core functionality.
 
-## Environment variables
+If someone wants to contribute an article:
 
-Copy `.env.example` to `.env.local` and set values as needed.
+1. Create a new `.mdx` file inside `content/blog/`.
+2. Add the required frontmatter metadata.
+3. Write the article using Markdown, with MDX support for richer content and code examples.
+4. If needed, place the article's cover image inside `public/images/blog/`.
+5. Set `published: true` when the article is ready to appear publicly.
+6. Commit and push the changes. The deployment workflow will publish the article through the configured hosting platform.
 
-| Variable               | Required                   | Description                                                                                                                         |
-| ---------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | Recommended for production | Canonical site URL used for metadata base, Open Graph URLs, sitemap, and robots sitemap URL. Example: `https://your-domain.example` |
-
-No secrets are required for the current static portfolio. Do not commit `.env.local` or real secrets.
-
-## SEO and metadata
-
-- Global metadata is configured in `src/app/layout.tsx` (title template, description, canonical/metadata base, Open Graph, Twitter card, robots).
-- `src/app/sitemap.ts` generates `sitemap.xml` for the public homepage.
-- `src/app/robots.ts` generates `robots.txt` and references the sitemap.
-- `src/app/opengraph-image.tsx` and `src/app/twitter-image.tsx` generate social preview images.
-- JSON-LD (`Person`, `WebSite`) is included in the root layout using verified information only.
-
-Set `NEXT_PUBLIC_SITE_URL` to the verified production domain before deployment so canonical/sitemap/OG URLs are correct.
-
-## Blog (MDX)
-
-The blog is a file-based MDX system (no CMS/database). Phase 1-3 implemented the content foundation, `/blog` homepage, and `/blog/[slug]` article pages.
-
-### Create a post
-
-1. Add a new `.mdx` file in `content/blog/`.
-2. Use a lowercase kebab-case filename (the filename becomes the slug), e.g. `content/blog/my-post-title.mdx`.
-3. Add YAML frontmatter (required fields below) and write MDX content below it.
-
-Supported content: standard Markdown, headings, links, lists, blockquotes, tables, images, fenced code blocks. Syntax highlighting is rendered with Shiki/rehype-pretty-code. Heading IDs are generated for TOC links.
-
-### Frontmatter
+### Example Frontmatter
 
 ```yaml
 ---
-title: "Post title" # required
-description: "Short summary" # required
-date: "2026-12-31" # required (YYYY-MM-DD)
-updatedAt: null # optional (YYYY-MM-DD or null)
-category: "Programming" # required (see categories)
-tags: # required (non-empty string array)
-  - Rust
-featured: false # required boolean
-published: false # required boolean
-coverImage: "/images/blog/example.png" # optional string path or null
+title: "Your Article Title"
+description: "A short description of your article."
+date: "2027-01-01"
+updatedAt: null
+category: "Programming"
+tags:
+  - Programming
+  - Learning
+featured: false
+published: true
+coverImage: null
 ---
 ```
 
-Notes:
+**A few notes:**
+- Use a descriptive filename, as it determines the article URL slug.
+- Keep `published: false` while an article is still a draft.
+- Use `featured: true` only when an article should be highlighted.
+- Set `coverImage` to a public image path, or use `null` when no cover image is needed.
+- Follow the existing article structure and metadata conventions when adding new posts.
 
-- `slug` is derived from the filename (do not add it to frontmatter).
-- Reading time is calculated automatically from article text (code blocks excluded from the estimate).
-- Categories (exact): `DSA & Problem Solving`, `Programming`, `Web Development`, `Computer Science`, `Engineering Journal`.
+## Connect With Me
 
-### Drafts and publishing
+- **Portfolio:** [badhon-portfolio-liard.vercel.app](https://badhon-portfolio-liard.vercel.app/)
+- **GitHub:** [@BadhonPain](https://github.com/BadhonPain)
+- **LinkedIn:** [Badhon Pain](https://www.linkedin.com/in/badhon-pain-634341378/)
+- **Email:** [badhonpain48@gmail.com](mailto:badhonpain48@gmail.com)
 
-- Draft: set `published: false` (excluded from `/blog`, article routes, featured/category/related queries, sitemap, and RSS).
-- Publish: set `published: true` after review.
-- Feature: set `featured: true` on one published post. If no published post is featured, the newest published post is used. Multiple published featured posts throw a content validation error (file/field reported).
-- Preview locally: `npm run dev` then open `/blog`.
+---
 
-### Blog images
+*Learning continuously, building thoughtfully, and growing one project at a time.*
 
-- Place blog images in `public/images/blog/`.
-- Reference them as `/images/blog/your-image.png` (or `.webp`/`.jpg`).
-- Use meaningful alt text in Markdown images.
-- Recommended: optimized/compressed images, reasonable dimensions for article covers (wide aspect works best).
-
-### SEO / feeds
-
-- `/sitemap.xml` includes `/blog` and published blog posts only.
-- `/feed.xml` is an RSS feed containing published posts only.
-- Article pages generate metadata/OG/Twitter metadata and Article JSON-LD for published posts; unpublished/unknown slugs return not-found.
-
-## Deployment (Vercel)
-
-1. Set `NEXT_PUBLIC_SITE_URL` to the verified production URL.
-2. Build command: `npm run build`
-3. Install command: `npm install` (default)
-4. Output: Next.js default (no custom static export)
-
-No local-only paths or server secrets are required. Verify the deployed canonical URL, sitemap, robots, and social preview after deployment.
-
-## Content integrity
-
-Do not invent personal details, employment history, awards, metrics, testimonials, or project claims. Use verified information only.
+**Badhon Pain**  
+BUET · Computer Science and Engineering
