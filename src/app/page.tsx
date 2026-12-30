@@ -5,7 +5,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 
 export default function Home() {
   return (
-    <main className="flex flex-1 items-center py-16 sm:py-24">
+    <div className="flex items-center py-16 sm:py-24">
       <Container className="flex flex-col gap-10">
         <SectionHeading
           eyebrow="Design System v1"
@@ -40,6 +40,6 @@ export default function Home() {
           </Card>
         </div>
       </Container>
-    </main>
+    </div>
   );
 }
