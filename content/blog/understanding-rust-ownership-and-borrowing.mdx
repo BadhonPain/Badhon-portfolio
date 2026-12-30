@@ -1,0 +1,101 @@
+---
+title: "Understanding Rust Ownership and Borrowing"
+description: "A practical overview of Rust ownership, borrowing, and lifetimes concepts, with small code examples."
+date: "2026-12-31"
+updatedAt: null
+category: "Programming"
+tags:
+  - Rust
+  - Ownership
+  - Borrowing
+  - Systems Programming
+featured: false
+published: false
+coverImage: null
+---
+
+## Why ownership exists
+
+Rust uses ownership to manage memory safety without a garbage collector. The rules can feel strict at first, but they make data flow explicit.
+
+This draft is a structural example for the blog content pipeline. It is not a published article.
+
+## The core ownership rules
+
+At a high level, Rust ownership follows three rules:
+
+1. Every value has an owner.
+2. There can only be one owner at a time.
+3. When the owner goes out of scope, the value is dropped.
+
+These rules apply to values like `String` that manage heap data.
+
+## Move semantics
+
+When ownership moves, the previous binding can no longer be used.
+
+```rust
+fn main() {
+    let message = String::from("hello");
+    let moved_message = message;
+
+    // println!("{}", message); // This would not compile after a move.
+    println!("{}", moved_message);
+}
+```
+
+### What this example shows
+
+- `message` owns the `String`.
+- Ownership moves to `moved_message`.
+- The commented line shows the kind of use Rust prevents after a move.
+
+## Borrowing with references
+
+Borrowing allows code to use a value without taking ownership.
+
+```rust
+fn print_length(text: &String) {
+    println!("Length: {}", text.len());
+}
+
+fn main() {
+    let title = String::from("Rust notes");
+    print_length(&title);
+    println!("Original value is still available: {}", title);
+}
+```
+
+In this example, `print_length` borrows `title` through a reference.
+
+## Mutable borrowing
+
+Mutable references allow changes, but Rust limits how they can be used.
+
+```rust
+fn append_suffix(text: &mut String) {
+    text.push_str(" (draft)");
+}
+
+fn main() {
+    let mut note = String::from("Ownership");
+    append_suffix(&mut note);
+    println!("{}", note);
+}
+```
+
+Key points to remember:
+
+- You can have many immutable references, or one mutable reference.
+- References must always be valid.
+- The borrow checker enforces these rules at compile time.
+
+## A simple mental model
+
+When reading Rust code, it can help to ask:
+
+- Who owns this value?
+- Is this value being moved or borrowed?
+- Is the borrow immutable or mutable?
+
+For more details, see the official Rust documentation on [ownership](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html).
