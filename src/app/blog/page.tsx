@@ -14,6 +14,9 @@ export const metadata: Metadata = {
     "Writing by Badhon Pain about computer science, programming, software engineering, and lessons learned while building things.",
   alternates: {
     canonical: "/blog",
+    types: {
+      "application/rss+xml": "/feed.xml",
+    },
   },
   openGraph: {
     title: "Blog | Badhon Pain",

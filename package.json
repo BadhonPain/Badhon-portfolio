@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test": "node --import tsx --test src/lib/blog/posts.test.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.1.0",
@@ -38,6 +39,7 @@
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.21.0",
     "typescript": "^5"
   }
 }

@@ -67,6 +67,61 @@ No secrets are required for the current static portfolio. Do not commit `.env.lo
 
 Set `NEXT_PUBLIC_SITE_URL` to the verified production domain before deployment so canonical/sitemap/OG URLs are correct.
 
+## Blog (MDX)
+
+The blog is a file-based MDX system (no CMS/database). Phase 1-3 implemented the content foundation, `/blog` homepage, and `/blog/[slug]` article pages.
+
+### Create a post
+
+1. Add a new `.mdx` file in `content/blog/`.
+2. Use a lowercase kebab-case filename (the filename becomes the slug), e.g. `content/blog/my-post-title.mdx`.
+3. Add YAML frontmatter (required fields below) and write MDX content below it.
+
+Supported content: standard Markdown, headings, links, lists, blockquotes, tables, images, fenced code blocks. Syntax highlighting is rendered with Shiki/rehype-pretty-code. Heading IDs are generated for TOC links.
+
+### Frontmatter
+
+```yaml
+---
+title: "Post title" # required
+description: "Short summary" # required
+date: "2026-12-31" # required (YYYY-MM-DD)
+updatedAt: null # optional (YYYY-MM-DD or null)
+category: "Programming" # required (see categories)
+tags: # required (non-empty string array)
+  - Rust
+featured: false # required boolean
+published: false # required boolean
+coverImage: "/images/blog/example.png" # optional string path or null
+---
+```
+
+Notes:
+
+- `slug` is derived from the filename (do not add it to frontmatter).
+- Reading time is calculated automatically from article text (code blocks excluded from the estimate).
+- Categories (exact): `DSA & Problem Solving`, `Programming`, `Web Development`, `Computer Science`, `Engineering Journal`.
+
+### Drafts and publishing
+
+- Draft: set `published: false` (excluded from `/blog`, article routes, featured/category/related queries, sitemap, and RSS).
+- Publish: set `published: true` after review.
+- Feature: set `featured: true` on one published post. If no published post is featured, the newest published post is used. Multiple published featured posts throw a content validation error (file/field reported).
+- Preview locally: `npm run dev` then open `/blog`.
+
+### Blog images
+
+- Place blog images in `public/images/blog/`.
+- Reference them as `/images/blog/your-image.png` (or `.webp`/`.jpg`).
+- Use meaningful alt text in Markdown images.
+- Recommended: optimized/compressed images, reasonable dimensions for article covers (wide aspect works best).
+
+### SEO / feeds
+
+- `/sitemap.xml` includes `/blog` and published blog posts only.
+- `/feed.xml` is an RSS feed containing published posts only.
+- Article pages generate metadata/OG/Twitter metadata and Article JSON-LD for published posts; unpublished/unknown slugs return not-found.
+
 ## Deployment (Vercel)
 
 1. Set `NEXT_PUBLIC_SITE_URL` to the verified production URL.
