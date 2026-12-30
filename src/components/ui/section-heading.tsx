@@ -11,6 +11,7 @@ export interface SectionHeadingProps extends Omit<
   title: string;
   description?: string;
   as?: HeadingLevel;
+  headingId?: string;
 }
 
 export function SectionHeading({
@@ -18,6 +19,7 @@ export function SectionHeading({
   title,
   description,
   as: Heading = "h2",
+  headingId,
   className,
   ...props
 }: SectionHeadingProps) {
@@ -26,7 +28,9 @@ export function SectionHeading({
       {eyebrow ? (
         <p className="font-mono text-sm tracking-wide text-accent">{eyebrow}</p>
       ) : null}
-      <Heading className="text-balance">{title}</Heading>
+      <Heading id={headingId} className="text-balance">
+        {title}
+      </Heading>
       {description ? (
         <p className="text-base leading-7 text-muted sm:text-lg">
           {description}
