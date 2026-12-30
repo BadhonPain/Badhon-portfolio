@@ -347,6 +347,22 @@ export function getAllPostSlugs(): string[] {
   return getPublishedPosts().map((post) => post.slug);
 }
 
+export function getAdjacentPosts(slug: string): {
+  previous: BlogPostMeta | null;
+  next: BlogPostMeta | null;
+} {
+  const posts = getPublishedPosts(); // newest first
+  const index = posts.findIndex((post) => post.slug === slug);
+  if (index === -1) return { previous: null, next: null };
+  // "Previous" = older, "Next" = newer in chronological reading order
+  const newer = index > 0 ? posts[index - 1] : null;
+  const older = index < posts.length - 1 ? posts[index + 1] : null;
+  return {
+    previous: older ? toPostMeta(older) : null,
+    next: newer ? toPostMeta(newer) : null,
+  };
+}
+
 export function toPostMeta(post: BlogPost): BlogPostMeta {
   const { content, ...meta } = post;
   void content;

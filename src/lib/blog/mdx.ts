@@ -2,6 +2,7 @@ import { compileMDX } from "next-mdx-remote/rsc";
 import type { MDXRemoteProps } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
+import rehypePrettyCode from "rehype-pretty-code";
 import type { ReactNode } from "react";
 
 type MdxComponents = MDXRemoteProps["components"];
@@ -33,7 +34,17 @@ export async function compileBlogMdx({
       parseFrontmatter,
       mdxOptions: {
         remarkPlugins: [remarkGfm],
-        rehypePlugins: [rehypeSlug],
+        rehypePlugins: [
+          rehypeSlug,
+          [
+            rehypePrettyCode,
+            {
+              theme: "github-dark",
+              keepBackground: false,
+              defaultLang: "plaintext",
+            },
+          ],
+        ],
         format: "mdx",
       },
       // Trusted local content only. Keep JS expressions blocked by default.
