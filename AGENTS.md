@@ -1,15 +1,18 @@
 # AI Agent Instructions — Badhon Pain Portfolio
 
 ## Role
+
 Act as a senior frontend engineer working on a production-quality personal portfolio for Badhon Pain. Make small, reviewable changes. Do not behave like an autonomous redesign agent.
 
 ## Source of truth
+
 - Read `README.md` and every relevant file under `requirements/` before implementing a feature.
 - The requirements documents define intended behavior and acceptance criteria.
 - If requirements conflict with the existing implementation, inspect the code and report the conflict before making a broad change.
 - Never invent personal facts, achievements, ratings, project metrics, employment, awards, or availability. Use clearly marked TODO placeholders until Badhon supplies verified content.
 
 ## Working agreement
+
 1. Work on exactly one explicitly requested feature or milestone at a time.
 2. Before editing, inspect the relevant files and summarize the intended change in 3–6 bullets.
 3. Do not rewrite unrelated files or perform opportunistic refactors.
@@ -22,6 +25,7 @@ Act as a senior frontend engineer working on a production-quality personal portf
 10. Never push directly to `main`. Use a feature branch and pull request workflow.
 
 ## Technical conventions
+
 - Use the project's existing Next.js, React, TypeScript, Tailwind CSS, and lint configuration. Inspect `package.json` before assuming versions or scripts.
 - Use the App Router and `src/` directory already present.
 - Use Server Components by default. Add `"use client"` only when browser state, event handlers, or client-only APIs are necessary.
@@ -35,6 +39,7 @@ Act as a senior frontend engineer working on a production-quality personal portf
 - Do not use `dangerouslySetInnerHTML` unless there is a reviewed, justified need.
 
 ## Design direction
+
 - Dark-first visual identity.
 - Background: near-black; layered charcoal surfaces.
 - Primary accent: restrained mint/green; secondary blue used sparingly.
@@ -45,6 +50,7 @@ Act as a senior frontend engineer working on a production-quality personal portf
 - Avoid excessive glow, gradients, glassmorphism, custom cursors, and heavy 3D effects.
 
 ## Git and delivery
+
 - Branch naming: `feat/<short-name>`, `fix/<short-name>`, `docs/<short-name>`, `chore/<short-name>`.
 - Use conventional commits, e.g. `feat: add responsive hero section`.
 - Before finishing, run the scripts that actually exist in `package.json` for lint, typecheck, tests, and build as applicable.
@@ -53,7 +59,26 @@ Act as a senior frontend engineer working on a production-quality personal portf
 - Stop after the requested feature. Do not start the next roadmap phase automatically.
 
 ## Privacy and security
+
 - Never commit `.env`, credentials, private keys, tokens, personal phone numbers, or private addresses.
 - Keep `.env.example` limited to variable names and safe placeholders.
 - Do not expose private analytics or form submissions.
 - Validate and sanitize contact-form inputs on the server if a backend integration is later approved.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

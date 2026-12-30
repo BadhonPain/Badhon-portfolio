@@ -1,6 +1,7 @@
 # 05 — Git and CI Workflow
 
 ## Branch protection
+
 - `main` is the stable branch.
 - Never push feature work directly to `main`.
 - Require pull requests.
@@ -8,12 +9,14 @@
 - Prefer squash merge for concise history, unless owner prefers another strategy.
 
 ## Branch names
+
 - `feat/<feature>`
 - `fix/<issue>`
 - `docs/<topic>`
 - `chore/<task>`
 
 Examples:
+
 - `feat/design-tokens`
 - `feat/responsive-navigation`
 - `feat/project-showcase`
@@ -21,7 +24,9 @@ Examples:
 - `docs/project-case-studies`
 
 ## Commit messages
+
 Use Conventional Commits:
+
 - `feat: add responsive hero section`
 - `fix: correct mobile navigation overflow`
 - `style: refine card spacing`
@@ -30,6 +35,7 @@ Use Conventional Commits:
 - `chore: configure continuous integration`
 
 ## Feature workflow
+
 1. Pull latest `main`.
 2. Create one feature branch.
 3. Read the relevant requirement.
@@ -42,7 +48,9 @@ Use Conventional Commits:
 10. Delete the feature branch after merge.
 
 ## CI
+
 Add GitHub Actions after confirming actual package scripts. At minimum, CI should:
+
 - Check out repository.
 - Set up a supported Node version.
 - Install using `npm ci`.
