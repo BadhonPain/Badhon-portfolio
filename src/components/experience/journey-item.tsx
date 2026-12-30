@@ -9,7 +9,7 @@ type JourneyItemProps = {
 
 export function JourneyItem({ milestone, index, isLast }: JourneyItemProps) {
   return (
-    <li className="relative grid gap-4 pl-10 sm:pl-12 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-8">
+    <div className="relative grid gap-4 pl-10 sm:pl-12 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-8">
       <div
         aria-hidden="true"
         className="absolute top-0 left-0 flex h-full w-6 flex-col items-center"
@@ -71,6 +71,6 @@ export function JourneyItem({ milestone, index, isLast }: JourneyItemProps) {
           </div>
         ) : null}
       </article>
-    </li>
+    </div>
   );
 }

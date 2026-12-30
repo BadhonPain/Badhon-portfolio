@@ -51,7 +51,7 @@ function ProjectPreview({ project }: { project: Project }) {
           src={project.image}
           alt={project.imageAlt ?? `${project.title} preview`}
           fill
-          className="object-cover object-top"
+          className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           sizes="(min-width: 1280px) 40vw, (min-width: 768px) 50vw, 100vw"
         />
       ) : null}
@@ -77,14 +77,17 @@ function ActionLink({
       rel="noopener noreferrer"
       aria-label={`${label} for ${projectTitle} (opens in new tab)`}
       className={cn(
-        "inline-flex min-h-11 items-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-[background-color,border-color,color] duration-150",
+        "group/link inline-flex min-h-11 items-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-[background-color,border-color,color,transform] duration-200 ease-out active:translate-y-px",
         primary
           ? "border border-transparent bg-accent text-background hover:bg-accent/90"
           : "border border-border bg-surface text-foreground hover:border-accent/40 hover:bg-surface-raised",
       )}
     >
       <span>{label}</span>
-      <ArrowUpRight className="size-4" aria-hidden="true" />
+      <ArrowUpRight
+        className="size-4 transition-transform duration-200 ease-out group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+        aria-hidden="true"
+      />
     </a>
   );
 }
@@ -95,7 +98,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
   if (isSoftware) {
     return (
-      <article className="grid gap-5 rounded-lg border border-border bg-surface-raised p-5 sm:p-6 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] xl:items-center">
+      <article className="group grid gap-5 rounded-lg border border-border bg-surface-raised p-5 transition-[border-color,box-shadow,background-color] duration-200 ease-out hover:border-accent/25 hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)] sm:p-6 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] xl:items-center">
         <ProjectPreview project={project} />
         <div className="flex min-w-0 flex-col">
           <p className="font-mono text-xs tracking-[0.16em] text-accent uppercase">
@@ -127,7 +130,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
   if (isAcademic) {
     return (
-      <article className="flex h-full flex-col rounded-lg border border-border bg-surface-raised p-6">
+      <article className="group flex h-full flex-col rounded-lg border border-border bg-surface-raised p-6 transition-[border-color,box-shadow,background-color] duration-200 ease-out hover:border-accent/25 hover:shadow-[0_8px_30px_rgba(0,0,0,0.16)]">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="font-mono text-xs tracking-[0.16em] text-accent uppercase">
@@ -156,7 +159,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   }
 
   return (
-    <article className="flex h-full flex-col rounded-lg border border-border/90 bg-surface p-5">
+    <article className="group flex h-full flex-col rounded-lg border border-border/90 bg-surface p-5 transition-[border-color,box-shadow,background-color] duration-200 ease-out hover:border-accent/25 hover:bg-surface-raised/40 hover:shadow-[0_8px_24px_rgba(0,0,0,0.14)]">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="font-mono text-[0.6875rem] tracking-[0.14em] text-muted uppercase">
@@ -183,11 +186,14 @@ export function ProjectCard({ project }: ProjectCardProps) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`View ${project.title} repository (opens in new tab)`}
-          className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-foreground transition-colors duration-150 hover:text-accent"
+          className="group/link inline-flex min-h-11 items-center gap-2 text-sm font-medium text-foreground transition-colors duration-200 ease-out hover:text-accent"
         >
           <FolderGit2 className="size-4" aria-hidden="true" />
           <span>View Repository</span>
-          <ArrowUpRight className="size-4" aria-hidden="true" />
+          <ArrowUpRight
+            className="size-4 transition-transform duration-200 ease-out group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+            aria-hidden="true"
+          />
         </a>
       </div>
     </article>

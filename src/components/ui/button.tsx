@@ -32,8 +32,8 @@ export function Button({
     <button
       type={type}
       className={cn(
-        "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-medium transition-[background-color,border-color,color,opacity] duration-150",
-        "disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-medium transition-[background-color,border-color,color,opacity,transform] duration-200 ease-out",
+        "active:translate-y-px disabled:pointer-events-none disabled:translate-y-0 disabled:opacity-50",
         variantStyles[variant],
         className,
       )}

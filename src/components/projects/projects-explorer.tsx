@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import type { Project, ProjectCategory } from "@/data/projects";
 import { projectCategoryLabels, projects } from "@/data/projects";
 import { cn } from "@/lib/utils";
@@ -65,6 +66,7 @@ function ProjectGroup({
 
 export function ProjectsExplorer() {
   const [activeFilter, setActiveFilter] = useState<FilterValue>("all");
+  const reduceMotion = useReducedMotion();
 
   const visible = getFilteredProjects(activeFilter);
   const software = visible.filter((project) => project.category === "software");
@@ -91,7 +93,7 @@ export function ProjectsExplorer() {
               aria-checked={isActive}
               onClick={() => setActiveFilter(filter.value)}
               className={cn(
-                "inline-flex min-h-11 items-center rounded-md border px-4 py-2 text-sm font-medium transition-[background-color,border-color,color] duration-150",
+                "inline-flex min-h-11 items-center rounded-md border px-4 py-2 text-sm font-medium transition-[background-color,border-color,color,transform] duration-200 ease-out active:translate-y-px",
                 isActive
                   ? "border-accent/40 bg-accent/10 text-accent"
                   : "border-border bg-surface text-muted hover:border-accent/30 hover:text-foreground",
@@ -110,7 +112,13 @@ export function ProjectsExplorer() {
           : ` in ${projectCategoryLabels[activeFilter]}.`}
       </p>
 
-      <div className="flex flex-col gap-12">
+      <motion.div
+        key={activeFilter}
+        initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.22, ease: "easeOut" }}
+        className="flex flex-col gap-12"
+      >
         <ProjectGroup
           title="Software Projects"
           description="Primary projects with live demos and repositories."
@@ -135,7 +143,7 @@ export function ProjectsExplorer() {
           projects={problemSolving}
           layout="compact"
         />
-      </div>
+      </motion.div>
     </div>
   );
 }

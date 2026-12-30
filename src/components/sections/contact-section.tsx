@@ -3,6 +3,7 @@ import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ContactForm } from "@/components/contact/contact-form";
 import { contactConfig } from "@/data/contact";
+import { Reveal } from "@/components/ui/reveal";
 
 function GitHubIcon({ className }: { className?: string }) {
   return (
@@ -53,14 +54,16 @@ export function ContactSection() {
       className="section-spacing"
     >
       <Container className="flex flex-col gap-10 lg:gap-12">
-        <SectionHeading
-          eyebrow="GET IN TOUCH"
-          title="Have an interesting idea? Let's talk."
-          description="Whether it's a project, a question, or just a good conversation about software and problem solving, I'm glad to connect."
-          as="h2"
-          headingId="contact-heading"
-          className="max-w-3xl"
-        />
+        <Reveal>
+          <SectionHeading
+            eyebrow="GET IN TOUCH"
+            title="Have an interesting idea? Let's talk."
+            description="Whether it's a project, a question, or just a good conversation about software and problem solving, I'm glad to connect."
+            as="h2"
+            headingId="contact-heading"
+            className="max-w-3xl"
+          />
+        </Reveal>
 
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8">
           <div className="flex flex-col gap-4">
@@ -74,9 +77,9 @@ export function ContactSection() {
               </p>
               <a
                 href={`mailto:${contactConfig.email}`}
-                className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-surface px-4 py-2.5 text-sm font-medium text-foreground transition-[background-color,border-color,color] duration-150 hover:border-accent/40 hover:bg-surface-raised"
+                className="mt-6 inline-flex min-h-11 max-w-full items-center gap-2 rounded-md border border-border bg-surface px-4 py-2.5 text-sm font-medium break-all text-foreground transition-[background-color,border-color,color] duration-150 hover:border-accent/40 hover:bg-surface-raised"
               >
-                <Mail className="size-4" aria-hidden="true" />
+                <Mail className="size-4 shrink-0" aria-hidden="true" />
                 <span>{contactConfig.email}</span>
               </a>
             </article>

@@ -210,8 +210,20 @@ button:disabled {
   animation: fade-rise 0.6s ease-out both;
 }
 
+.hero-enter-delay-1 {
+  animation: fade-rise 0.6s ease-out 0.08s both;
+}
+
+.hero-enter-delay-2 {
+  animation: fade-rise 0.6s ease-out 0.16s both;
+}
+
+.hero-enter-delay-3 {
+  animation: fade-rise 0.6s ease-out 0.24s both;
+}
+
 .hero-enter-delay {
-  animation: fade-rise 0.6s ease-out 0.12s both;
+  animation: fade-rise 0.7s ease-out 0.2s both;
 }
 
 @media (prefers-reduced-motion: reduce) {

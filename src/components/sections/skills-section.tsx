@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { exploringItems, skillCategories } from "@/data/skills";
 import { cn } from "@/lib/utils";
+import { Reveal } from "@/components/ui/reveal";
 
 const iconByCategoryId: Record<string, LucideIcon> = {
   languages: Code2,
@@ -21,14 +22,16 @@ export function SkillsSection() {
       className="section-spacing border-b border-border/70"
     >
       <Container className="flex flex-col gap-10 lg:gap-12">
-        <SectionHeading
-          eyebrow="Skills"
-          title="Tools and technologies I work with."
-          description="A practical snapshot of the languages, tools, and areas I use and continue to learn."
-          as="h2"
-          headingId="skills-heading"
-          className="max-w-3xl"
-        />
+        <Reveal>
+          <SectionHeading
+            eyebrow="Skills"
+            title="Tools and technologies I work with."
+            description="A practical snapshot of the languages, tools, and areas I use and continue to learn."
+            as="h2"
+            headingId="skills-heading"
+            className="max-w-3xl"
+          />
+        </Reveal>
 
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-6">
           {skillCategories.map((category) => {

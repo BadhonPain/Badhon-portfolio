@@ -255,9 +255,9 @@ export function ContactForm() {
 
         <a
           href={`mailto:${contactConfig.email}`}
-          className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted transition-colors duration-150 hover:text-foreground"
+          className="inline-flex min-h-11 items-center gap-2 text-sm font-medium break-all text-muted transition-colors duration-150 hover:text-foreground"
         >
-          <Mail className="size-4" aria-hidden="true" />
+          <Mail className="size-4 shrink-0" aria-hidden="true" />
           <span>{contactConfig.email}</span>
         </a>
       </div>

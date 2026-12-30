@@ -73,9 +73,9 @@ export function SiteFooter() {
                     <li>
                       <a
                         href={`mailto:${siteConfig.email}`}
-                        className="inline-flex items-center gap-2 text-sm text-muted transition-colors duration-150 hover:text-foreground"
+                        className="inline-flex items-center gap-2 text-sm break-all text-muted transition-colors duration-150 hover:text-foreground"
                       >
-                        <Mail className="size-4" aria-hidden="true" />
+                        <Mail className="size-4 shrink-0" aria-hidden="true" />
                         <span>{siteConfig.email}</span>
                       </a>
                     </li>
