@@ -29,7 +29,7 @@ export function JourneyItem({ milestone, index, isLast }: JourneyItemProps) {
         <h3 className="mt-2 text-xl sm:text-2xl">{milestone.title}</h3>
       </div>
 
-      <article className="rounded-lg border border-border bg-surface-raised p-5 sm:p-6">
+      <article className="rounded-sm border border-border/80 bg-surface-raised/70 p-5 transition-colors duration-200 hover:border-accent/20 sm:p-6">
         <p className="text-sm leading-7 text-muted sm:text-base">
           {milestone.summary}
         </p>

@@ -56,7 +56,7 @@ export function ContactSection() {
       <Container className="flex flex-col gap-10 lg:gap-12">
         <Reveal>
           <SectionHeading
-            eyebrow="GET IN TOUCH"
+            eyebrow="05 / Contact"
             title="Have an interesting idea? Let's talk."
             description="Whether it's a project, a question, or just a good conversation about software and problem solving, I'm glad to connect."
             as="h2"
@@ -67,7 +67,7 @@ export function ContactSection() {
 
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8">
           <div className="flex flex-col gap-4">
-            <article className="rounded-lg border border-border bg-surface-raised p-6">
+            <article className="rounded-sm border border-border/80 bg-surface-raised/70 p-6">
               <p className="font-mono text-xs tracking-[0.16em] text-accent uppercase">
                 Email
               </p>
@@ -84,7 +84,7 @@ export function ContactSection() {
               </a>
             </article>
 
-            <article className="rounded-lg border border-border bg-surface p-6">
+            <article className="rounded-sm border border-border/80 bg-surface/80 p-6">
               <p className="font-mono text-xs tracking-[0.16em] text-accent uppercase">
                 Profiles
               </p>

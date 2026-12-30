@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BP monogram">
+  <rect width="64" height="64" rx="16" fill="#0B0D10"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#252D37"/>
+  <path d="M18 18h11c6 0 10 3.2 10 8 0 3.1-1.6 5.4-4.3 6.7 3.5 1.1 5.8 3.8 5.8 7.8 0 5.5-4.2 9.5-10.8 9.5H18V18Z" fill="none"/>
+  <text x="17" y="42" font-family="Arial Black, Arial, sans-serif" font-size="28" font-weight="700" fill="#F4F7FA">B</text>
+  <text x="33" y="42" font-family="Arial Black, Arial, sans-serif" font-size="28" font-weight="700" fill="#67E8A5">P</text>
+  <rect x="18" y="46" width="28" height="2.5" rx="1.25" fill="#67E8A5" opacity="0.9"/>
+</svg>

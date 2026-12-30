@@ -14,6 +14,8 @@ const desktopLinkBase =
 const desktopLinkIdle = "text-muted";
 const desktopLinkActive = "text-foreground";
 
+const navLinkItems = navItems.filter((item) => item.href !== "/#contact");
+
 function getSectionId(href: string): string | null {
   if (!href.startsWith("/#")) return null;
   return href.slice(2);
@@ -109,16 +111,23 @@ export function SiteNav() {
   }
 
   function isActive(href: string) {
-    if (pathname !== "/") return pathname === href;
     const sectionId = getSectionId(href);
+
+    if (pathname !== "/") {
+      if (sectionId) return false;
+      if (href === "/") return pathname === "/";
+      return pathname === href || pathname.startsWith(`${href}/`);
+    }
+
     if (href === "/") return activeSection === "home";
-    return sectionId === activeSection;
+    if (sectionId) return sectionId === activeSection;
+    return false;
   }
 
   return (
     <div className="flex items-center gap-3">
       <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
-        {navItems.map((item) => {
+        {navLinkItems.map((item) => {
           const active = isActive(item.href);
           return (
             <Link
@@ -150,10 +159,22 @@ export function SiteNav() {
 
       <Link
         href="/#contact"
-        className="hidden min-h-11 items-center justify-center rounded-md border border-accent/40 bg-accent/10 px-4 py-2 text-sm font-medium text-accent transition-[background-color,border-color,color] duration-150 hover:border-accent/70 hover:bg-accent/15 md:inline-flex"
+        className={cn(
+          "hidden md:inline-flex",
+          desktopLinkBase,
+          isActive("/#contact") ? desktopLinkActive : desktopLinkIdle,
+        )}
+        aria-current={isActive("/#contact") ? "page" : undefined}
         onClick={() => setActiveSection("contact")}
       >
         Contact
+        <span
+          aria-hidden="true"
+          className={cn(
+            "absolute inset-x-0 -bottom-0.5 h-px bg-accent transition-opacity duration-150",
+            isActive("/#contact") ? "opacity-100" : "opacity-0",
+          )}
+        />
       </Link>
 
       <button
@@ -187,7 +208,7 @@ export function SiteNav() {
               aria-label="Mobile primary"
               className="mx-auto flex w-full max-w-(--container-max) flex-col px-4 py-4 sm:px-6"
             >
-              {navItems.map((item) => {
+              {navLinkItems.map((item) => {
                 const active = isActive(item.href);
                 return (
                   <Link
@@ -221,13 +242,27 @@ export function SiteNav() {
               })}
               <Link
                 href="/#contact"
+                aria-current={isActive("/#contact") ? "page" : undefined}
                 onClick={() => {
                   setActiveSection("contact");
                   closeMenu();
                 }}
-                className="mt-3 inline-flex min-h-11 items-center justify-center rounded-md border border-accent/40 bg-accent/10 px-4 py-2.5 text-sm font-medium text-accent transition-[background-color,border-color,color] duration-150 hover:bg-accent/15"
+                className={cn(
+                  "rounded-md px-3 py-3 text-sm font-medium transition-[background-color,color] duration-150",
+                  isActive("/#contact")
+                    ? "bg-surface-raised text-foreground"
+                    : "text-muted hover:bg-surface hover:text-foreground",
+                )}
               >
-                Contact
+                <span className="flex items-center justify-between gap-3">
+                  <span>Contact</span>
+                  {isActive("/#contact") ? (
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 rounded-full bg-accent"
+                    />
+                  ) : null}
+                </span>
               </Link>
             </nav>
           </motion.div>

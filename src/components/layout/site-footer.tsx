@@ -29,6 +29,12 @@ export function SiteFooter() {
               Aspiring software engineer focused on building clear, useful, and
               well-crafted software.
             </p>
+            <a
+              href="/feed.xml"
+              className="inline-flex font-mono text-xs tracking-[0.12em] text-muted uppercase transition-colors hover:text-accent"
+            >
+              RSS feed
+            </a>
           </div>
 
           <div className="grid gap-8 sm:grid-cols-2 sm:gap-12">

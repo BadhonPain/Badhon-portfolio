@@ -1,0 +1,81 @@
+---
+title: "Learning Recursion Through Problem Solving"
+description: "A beginner-friendly draft on how recursion can be approached by identifying base cases and smaller subproblems."
+date: "2026-12-31"
+updatedAt: null
+category: "DSA & Problem Solving"
+tags:
+  - Recursion
+  - Algorithms
+  - Problem Solving
+  - DSA
+featured: false
+published: false
+coverImage: null
+---
+
+## A practical way to think about recursion
+
+Recursion solves a problem by reducing it to smaller instances of the same problem. A clear base case and a clear recursive step are the main ingredients.
+
+This draft is a structural example for the blog content pipeline. It is not a published article.
+
+## Two questions to ask
+
+Before writing recursive code, it helps to answer:
+
+1. **Base case:** When is the answer already known?
+2. **Recursive step:** How can the problem be reduced?
+
+If either answer is unclear, the recursive solution is usually hard to trust.
+
+## Example: factorial
+
+Factorial is a common first example because the recursive structure is easy to see.
+
+```cpp
+#include <iostream>
+
+int factorial(int n) {
+    if (n == 0) {
+        return 1; // Base case
+    }
+    return n * factorial(n - 1); // Recursive step
+}
+
+int main() {
+    std::cout << factorial(5) << std::endl;
+    return 0;
+}
+```
+
+### Walkthrough
+
+For `factorial(3)`, the calls expand like this:
+
+- `factorial(3)` returns `3 * factorial(2)`
+- `factorial(2)` returns `2 * factorial(1)`
+- `factorial(1)` returns `1 * factorial(0)`
+- `factorial(0)` returns `1`
+
+Then the results combine back up the call stack.
+
+## Common mistakes
+
+When recursion goes wrong, the cause is often one of these:
+
+- Missing base case.
+- Base case that is never reached.
+- Recursive step that does not reduce the problem.
+- Forgetting that each call uses stack space.
+
+## A checklist before running code
+
+Use this quick checklist:
+
+- [ ] The base case is correct.
+- [ ] The input gets smaller or simpler.
+- [ ] The return value matches the function's purpose.
+- [ ] A small example can be traced by hand.
+
+Recursion can be a useful tool, but it should be chosen when it makes the problem clearer. For related reading, see [recursion](https://en.wikipedia.org/wiki/Recursion_%28computer_science%29).

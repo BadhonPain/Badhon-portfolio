@@ -24,7 +24,7 @@ export function SkillsSection() {
       <Container className="flex flex-col gap-10 lg:gap-12">
         <Reveal>
           <SectionHeading
-            eyebrow="Skills"
+            eyebrow="02 / Skills"
             title="Tools and technologies I work with."
             description="A practical snapshot of the languages, tools, and areas I use and continue to learn."
             as="h2"
@@ -43,13 +43,13 @@ export function SkillsSection() {
               <article
                 key={category.id}
                 className={cn(
-                  "rounded-lg border border-border bg-surface-raised p-6",
+                  "rounded-sm border border-border/80 bg-surface-raised/70 p-6 transition-colors duration-200 hover:border-accent/20",
                   isWide ? "xl:col-span-3" : "xl:col-span-2",
                 )}
               >
                 <div className="flex items-start gap-4">
                   <div
-                    className="flex size-11 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-accent"
+                    className="flex size-11 shrink-0 items-center justify-center rounded-sm border border-border bg-surface text-accent"
                     aria-hidden="true"
                   >
                     <Icon className="size-5" />
@@ -69,7 +69,7 @@ export function SkillsSection() {
                   {category.items.map((item) => (
                     <li
                       key={item}
-                      className="rounded-md border border-border/80 bg-surface px-3 py-1.5 text-sm text-foreground"
+                      className="rounded-sm border border-border/70 bg-surface/70 px-3 py-1.5 text-sm text-foreground"
                     >
                       {item}
                     </li>
@@ -79,12 +79,12 @@ export function SkillsSection() {
             );
           })}
 
-          <article className="rounded-lg border border-accent/20 bg-surface p-6 md:col-span-2 xl:col-span-6">
+          <article className="rounded-sm border border-accent/20 bg-surface/80 p-6 md:col-span-2 xl:col-span-6">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
               <div className="max-w-2xl">
                 <div className="flex items-start gap-4">
                   <div
-                    className="flex size-11 shrink-0 items-center justify-center rounded-md border border-accent/20 bg-accent/10 text-accent"
+                    className="flex size-11 shrink-0 items-center justify-center rounded-sm border border-accent/20 bg-accent/10 text-accent"
                     aria-hidden="true"
                   >
                     <Compass className="size-5" />
@@ -110,7 +110,7 @@ export function SkillsSection() {
               {exploringItems.map((item) => (
                 <li
                   key={item.name}
-                  className="rounded-md border border-border/80 bg-surface-raised/70 p-4"
+                  className="rounded-sm border border-border/70 bg-surface-raised/50 p-4"
                 >
                   <div className="flex items-center gap-2">
                     <span
