@@ -25,7 +25,7 @@ export function GET() {
       <guid isPermaLink="true">${escapeXml(url)}</guid>
       <description>${escapeXml(description)}</description>
       <pubDate>${escapeXml(pubDate)}</pubDate>
-      <author>${escapeXml("Badhon Pain")}</author>
+      <author>${escapeXml("badhonpain48@gmail.com (Badhon Pain)")}</author>
       <category>${escapeXml(post.category)}</category>
     </item>`;
     })

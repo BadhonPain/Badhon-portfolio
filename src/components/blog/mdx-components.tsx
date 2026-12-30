@@ -23,6 +23,15 @@ function Anchor(props: ComponentPropsWithoutRef<"a">) {
 }
 
 export const mdxComponents = {
+  h1: (props: ComponentPropsWithoutRef<"h1">) => (
+    <h2
+      {...props}
+      className={cn(
+        "mt-10 mb-4 scroll-mt-24 font-heading text-2xl font-semibold tracking-[-0.02em] text-foreground sm:text-[1.75rem]",
+        props.className,
+      )}
+    />
+  ),
   h2: (props: ComponentPropsWithoutRef<"h2">) => (
     <h2
       {...props}
