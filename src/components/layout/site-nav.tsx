@@ -111,10 +111,17 @@ export function SiteNav() {
   }
 
   function isActive(href: string) {
-    if (pathname !== "/") return pathname === href;
     const sectionId = getSectionId(href);
+
+    if (pathname !== "/") {
+      if (sectionId) return false;
+      if (href === "/") return pathname === "/";
+      return pathname === href || pathname.startsWith(`${href}/`);
+    }
+
     if (href === "/") return activeSection === "home";
-    return sectionId === activeSection;
+    if (sectionId) return sectionId === activeSection;
+    return false;
   }
 
   return (
