@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { HeroVisual } from "@/components/sections/hero-visual";
+import { siteConfig } from "@/data/site";
 
 const focusAreas = [
   "Software Engineering",
@@ -18,6 +20,22 @@ export function HeroSection() {
     >
       <Container className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
         <div className="flex flex-col items-start">
+          {siteConfig.profileImage ? (
+            <div className="hero-enter mb-6">
+              <div className="relative size-20 overflow-hidden rounded-full border border-border bg-surface sm:size-24">
+                <Image
+                  src={siteConfig.profileImage}
+                  alt={
+                    siteConfig.profileImageAlt ?? `${siteConfig.name} portrait`
+                  }
+                  fill
+                  className="object-cover object-center"
+                  sizes="(min-width: 640px) 96px, 80px"
+                  priority
+                />
+              </div>
+            </div>
+          ) : null}
           <p className="hero-enter font-mono text-sm tracking-[0.16em] text-accent uppercase">
             BUET CSE Undergraduate
           </p>

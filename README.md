@@ -1,51 +1,81 @@
 # Badhon Pain — Portfolio
 
-A dark-first, responsive personal portfolio presenting Badhon Pain's software projects, technical interests, problem-solving journey, and verified achievements.
+A dark-first, single-page personal portfolio for Badhon Pain, built with Next.js App Router. It presents verified projects, academic background, skills, engineering journey, and contact information.
 
-## Product direction
+## Tech stack
 
-A hybrid of:
+- **Framework:** Next.js (App Router) + React + TypeScript
+- **Styling:** Tailwind CSS v4
+- **Icons:** Lucide React
+- **Motion:** Motion (`motion/react`) for subtle UI animations
+- **Tooling:** ESLint, Prettier, TypeScript
 
-- Minimal engineering-focused visual design
-- Bento-grid project and information layouts
-- Subtle terminal-inspired interactions
-
-The portfolio should feel polished and credible, not gimmicky. Content accuracy, accessibility, performance, and maintainability take priority over visual effects.
-
-## Current stack
-
-The project was initialized with Next.js, React, TypeScript, Tailwind CSS, and the App Router. Additional packages may include Motion, Lucide React, React Hook Form, Zod, and Prettier. **Always inspect `package.json` to confirm actual installed packages and versions.**
+See `package.json` for the exact installed versions and scripts.
 
 ## Project structure
 
 ```text
-badhon-portfolio/
-├── public/
-├── requirements/
-├── src/
-│   └── app/
-├── AGENTS.md
-├── README.md
-├── package.json
-└── ...
+src/
+  app/                 # App Router routes, layout, metadata routes
+  components/          # UI, layout, section, and feature components
+  data/                # Typed content/config (site, contact, projects, etc.)
+  lib/                 # Small shared utilities
+public/                # Static assets (images/icons)
+requirements/          # Product/implementation requirements
 ```
 
 ## Local development
 
-Use the package scripts present in `package.json`. Typical commands are:
+Install dependencies and start the dev server:
 
 ```bash
+npm install
 npm run dev
-npm run lint
-npm run build
 ```
 
-A `typecheck` script may be configured as `tsc --noEmit`. Do not assume a script exists without checking.
+Open `http://localhost:3000`.
 
-## Requirements
+## Scripts
 
-Read `AGENTS.md` and the relevant documents in `requirements/` before implementing work. Build one milestone at a time and use a feature branch for each independently reviewable change.
+```bash
+npm run dev          # Start development server
+npm run lint         # Run ESLint
+npm run typecheck    # Run TypeScript checks (tsc --noEmit)
+npm run format       # Format with Prettier
+npm run format:check # Check formatting
+npm run build        # Create production build
+npm run start        # Start production server
+```
+
+## Environment variables
+
+Copy `.env.example` to `.env.local` and set values as needed.
+
+| Variable               | Required                   | Description                                                                                                                         |
+| ---------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | Recommended for production | Canonical site URL used for metadata base, Open Graph URLs, sitemap, and robots sitemap URL. Example: `https://your-domain.example` |
+
+No secrets are required for the current static portfolio. Do not commit `.env.local` or real secrets.
+
+## SEO and metadata
+
+- Global metadata is configured in `src/app/layout.tsx` (title template, description, canonical/metadata base, Open Graph, Twitter card, robots).
+- `src/app/sitemap.ts` generates `sitemap.xml` for the public homepage.
+- `src/app/robots.ts` generates `robots.txt` and references the sitemap.
+- `src/app/opengraph-image.tsx` and `src/app/twitter-image.tsx` generate social preview images.
+- JSON-LD (`Person`, `WebSite`) is included in the root layout using verified information only.
+
+Set `NEXT_PUBLIC_SITE_URL` to the verified production domain before deployment so canonical/sitemap/OG URLs are correct.
+
+## Deployment (Vercel)
+
+1. Set `NEXT_PUBLIC_SITE_URL` to the verified production URL.
+2. Build command: `npm run build`
+3. Install command: `npm install` (default)
+4. Output: Next.js default (no custom static export)
+
+No local-only paths or server secrets are required. Verify the deployed canonical URL, sitemap, robots, and social preview after deployment.
 
 ## Content integrity
 
-No personal details, project outcomes, awards, ratings, work experience, or numerical claims may be invented. Use TODO placeholders where verified information has not yet been provided.
+Do not invent personal details, employment history, awards, metrics, testimonials, or project claims. Use verified information only.
