@@ -98,7 +98,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
   if (isSoftware) {
     return (
-      <article className="group grid gap-5 rounded-lg border border-border bg-surface-raised p-5 transition-[border-color,box-shadow,background-color] duration-200 ease-out hover:border-accent/25 hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)] sm:p-6 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] xl:items-center">
+      <article className="group grid gap-5 rounded-sm border border-border/80 bg-surface-raised/70 p-5 transition-[border-color,box-shadow,background-color] duration-200 ease-out hover:border-accent/25 hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)] sm:p-6 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] xl:items-center">
         <ProjectPreview project={project} />
         <div className="flex min-w-0 flex-col">
           <p className="font-mono text-xs tracking-[0.16em] text-accent uppercase">
@@ -130,7 +130,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
   if (isAcademic) {
     return (
-      <article className="group flex h-full flex-col rounded-lg border border-border bg-surface-raised p-6 transition-[border-color,box-shadow,background-color] duration-200 ease-out hover:border-accent/25 hover:shadow-[0_8px_30px_rgba(0,0,0,0.16)]">
+      <article className="group flex h-full flex-col rounded-sm border border-border/80 bg-surface-raised/70 p-6 transition-[border-color,box-shadow,background-color] duration-200 ease-out hover:border-accent/25 hover:shadow-[0_8px_30px_rgba(0,0,0,0.16)]">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="font-mono text-xs tracking-[0.16em] text-accent uppercase">
@@ -159,7 +159,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   }
 
   return (
-    <article className="group flex h-full flex-col rounded-lg border border-border/90 bg-surface p-5 transition-[border-color,box-shadow,background-color] duration-200 ease-out hover:border-accent/25 hover:bg-surface-raised/40 hover:shadow-[0_8px_24px_rgba(0,0,0,0.14)]">
+    <article className="group flex h-full flex-col rounded-sm border border-border/80 bg-surface/80 p-5 transition-[border-color,box-shadow,background-color] duration-200 ease-out hover:border-accent/25 hover:bg-surface-raised/40 hover:shadow-[0_8px_24px_rgba(0,0,0,0.14)]">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="font-mono text-[0.6875rem] tracking-[0.14em] text-muted uppercase">

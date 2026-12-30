@@ -15,7 +15,7 @@ export function ExperienceSection() {
       <Container className="flex flex-col gap-10 lg:gap-12">
         <Reveal>
           <SectionHeading
-            eyebrow="Experience"
+            eyebrow="04 / Experience"
             title="An engineering journey in progress."
             description="A timeline of academic foundations, learning milestones, and project work that shaped how I build software."
             as="h2"
@@ -35,11 +35,11 @@ export function ExperienceSection() {
           <Reveal delay={0.05}>
             <aside
               aria-labelledby="currently-growing-heading"
-              className="rounded-lg border border-accent/20 bg-surface p-6 xl:sticky xl:top-24"
+              className="rounded-sm border border-accent/20 bg-surface/80 p-6 xl:sticky xl:top-24"
             >
               <div className="flex items-start gap-4">
                 <div
-                  className="flex size-11 shrink-0 items-center justify-center rounded-md border border-accent/20 bg-accent/10 text-accent"
+                  className="flex size-11 shrink-0 items-center justify-center rounded-sm border border-accent/20 bg-accent/10 text-accent"
                   aria-hidden="true"
                 >
                   <Sprout className="size-5" />

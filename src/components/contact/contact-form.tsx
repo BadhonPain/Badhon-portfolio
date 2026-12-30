@@ -167,7 +167,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-lg border border-border bg-surface-raised p-6 sm:p-7"
+      className="rounded-sm border border-border/80 bg-surface-raised/70 p-6 sm:p-7"
       noValidate
     >
       <div className="space-y-2">

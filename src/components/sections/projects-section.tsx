@@ -13,7 +13,7 @@ export function ProjectsSection() {
       <Container className="flex flex-col gap-10 lg:gap-12">
         <Reveal>
           <SectionHeading
-            eyebrow="Projects"
+            eyebrow="03 / Projects"
             title="Engineering work and learning in public."
             description="A collection of software projects, academic work, coursework repositories, and problem-solving practice."
             as="h2"
