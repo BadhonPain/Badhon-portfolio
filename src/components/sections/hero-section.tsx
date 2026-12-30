@@ -1,9 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { HeroVisual } from "@/components/sections/hero-visual";
-import { siteConfig } from "@/data/site";
 
 const focusAreas = [
   "Software Engineering",
@@ -20,22 +18,18 @@ export function HeroSection() {
     >
       <Container className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
         <div className="flex flex-col items-start">
-          {siteConfig.profileImage ? (
-            <div className="hero-enter mb-6">
-              <div className="relative size-20 overflow-hidden rounded-full border border-border bg-surface sm:size-24">
-                <Image
-                  src={siteConfig.profileImage}
-                  alt={
-                    siteConfig.profileImageAlt ?? `${siteConfig.name} portrait`
-                  }
-                  fill
-                  className="object-cover object-center"
-                  sizes="(min-width: 640px) 96px, 80px"
-                  priority
-                />
-              </div>
+          <div className="hero-enter mb-6">
+            <div
+              className="group relative flex size-20 items-center justify-center rounded-full border border-accent/25 bg-[radial-gradient(circle_at_35%_30%,color-mix(in_srgb,var(--accent)_14%,transparent),transparent_55%),linear-gradient(180deg,color-mix(in_srgb,var(--surface-raised)_92%,white_8%),var(--surface))] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:size-24"
+              aria-hidden="true"
+            >
+              <div className="absolute inset-[5px] rounded-full border border-border/70" />
+              <span className="relative font-heading text-[1.75rem] font-semibold tracking-[-0.08em] text-foreground sm:text-[2.1rem]">
+                B<span className="text-accent">P</span>
+              </span>
+              <span className="absolute bottom-3 h-[2px] w-6 rounded-full bg-accent/80 sm:bottom-3.5 sm:w-7" />
             </div>
-          ) : null}
+          </div>
           <p className="hero-enter font-mono text-sm tracking-[0.16em] text-accent uppercase">
             BUET CSE Undergraduate
           </p>
