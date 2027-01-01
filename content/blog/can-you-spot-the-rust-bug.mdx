@@ -1,0 +1,144 @@
+---
+title: "Can You Spot the Bug? A Rust Ownership Puzzle"
+description: "A practical Rust ownership challenge exploring mutable references, implicit moves, reborrowing, and iterator methods through an interactive visualizer."
+date: "2026-09-01"
+updatedAt: null
+category: "Programming"
+tags:
+  - Rust
+  - Ownership
+  - Borrowing
+  - Iterators
+  - Problem Solving
+featured: false
+published: true
+coverImage: null
+---
+
+## A small Rust puzzle
+
+This function looks reasonable at first glance. It takes a mutable vector, changes it a little, doubles every value, and then prints the result.
+
+But there is a subtle ownership issue hiding in plain sight.
+
+Before reading the explanation, try to spot it yourself.
+
+## The challenge
+
+```rust
+fn process_numbers(numbers: &mut Vec<i32>) {
+    numbers.push(100);
+
+    if numbers.len() > 1 {
+        numbers.remove(numbers.len() - 2);
+    }
+
+    for number in numbers {
+        *number *= 2;
+    }
+
+    for number in numbers {
+        println!("{}", *number);
+    }
+}
+```
+
+Take a moment before revealing the answer. A few useful questions:
+
+- What happens when a `for` loop receives `numbers`?
+- What does `IntoIterator::into_iter()` do here?
+- Is `&mut Vec<i32>` a `Copy` type?
+- Why can the second loop not use the same binding?
+
+## Try the interactive challenge
+
+<RustOwnershipChallenge />
+
+## Why the original code fails
+
+The issue starts with this line:
+
+```rust
+for number in numbers {
+    *number *= 2;
+}
+```
+
+A Rust `for` loop works by calling `IntoIterator::into_iter(...)` on the value it receives. In this case, `numbers` has type `&mut Vec<i32>`, and `into_iter(numbers)` takes that mutable reference **by value**.
+
+That matters because `&mut Vec<i32>` is **not `Copy`**. Moving it consumes the `numbers` binding itself.
+
+A few important details:
+
+1. `for number in numbers` uses `IntoIterator::into_iter(numbers)`.
+2. The mutable reference is moved into the iterator.
+3. `&mut Vec<i32>` is not `Copy`.
+4. The original `numbers` binding cannot be used after that move.
+5. This does **not** mean the underlying vector is moved or destroyed.
+6. The first loop can still mutate the vector's elements through the mutable references it receives from the iterator.
+
+So the first loop is not the real problem. The real problem is the second loop:
+
+```rust
+for number in numbers {
+    println!("{}", *number);
+}
+```
+
+By this point, the `numbers` binding was already moved into the first loop's iterator. The compiler reports `E0382`: use of moved value.
+
+## The corrected implementation
+
+```rust
+fn process_numbers(numbers: &mut Vec<i32>) {
+    numbers.push(100);
+
+    if numbers.len() > 1 {
+        numbers.remove(numbers.len() - 2);
+    }
+
+    for number in numbers.iter_mut() {
+        *number *= 2;
+    }
+
+    for number in numbers.iter() {
+        println!("{}", number);
+    }
+}
+```
+
+This version works because both loops borrow from `numbers` instead of consuming the binding.
+
+- `numbers.iter_mut()` creates an iterator over mutable references using a **temporary mutable reborrow**. The iterator consumes that temporary borrow, not the original `numbers` binding.
+- When the first loop ends, the mutable reborrow ends.
+- `numbers.iter()` then performs immutable iteration by borrowing the vector's elements immutably.
+
+The underlying `Vec<i32>` stays in place the whole time. What changes is how the code borrows access to it.
+
+## A quick mental model
+
+It helps to separate three things:
+
+- **The original mutable reference binding** (`numbers`) — the variable you want to keep using.
+- **A temporary reborrow** — a short-lived borrow created for an operation like `iter_mut()` or `iter()`.
+- **The iterator** — the value that consumes the borrow it was given.
+
+When you write `for number in numbers` with a mutable reference, the iterator consumes the original binding. When you write `numbers.iter_mut()`, the iterator consumes a temporary mutable reborrow, so the original binding is still available afterward.
+
+## Related iteration forms
+
+These forms look similar, but they mean different things:
+
+| Form                | What it iterates over         | What happens to the original value                                                                           |
+| ------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `for x in &vec`     | Shared references (`&T`)      | Borrows the vector immutably; the vector remains usable.                                                     |
+| `for x in &mut vec` | Mutable references (`&mut T`) | Borrows the vector mutably; the vector remains usable after the borrow ends.                                 |
+| `for x in vec`      | Owned values (`T`)            | Moves the vector into the iterator; the original `vec` binding is no longer usable.                          |
+| `vec.iter()`        | Shared references (`&T`)      | Immutably borrows elements; equivalent in effect to iterating over `&vec`.                                   |
+| `vec.iter_mut()`    | Mutable references (`&mut T`) | Mutably borrows elements through a reborrow; the original binding can be used again after the iterator ends. |
+
+## Takeaway
+
+Rust ownership errors are often less about "something broke" and more about "who is allowed to use this value right now?"
+
+When a `for` loop surprises you, check what `into_iter()` is being called on. The fix is usually not to fight the compiler, but to choose the kind of access you actually need: move, mutable borrow, or shared borrow.

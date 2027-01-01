@@ -1,6 +1,7 @@
 import type { ComponentPropsWithoutRef } from "react";
 import Link from "next/link";
 import { CodeBlock } from "./code-block";
+import { RustOwnershipChallenge } from "./RustOwnershipChallenge";
 import { cn } from "@/lib/utils";
 
 function Anchor(props: ComponentPropsWithoutRef<"a">) {
@@ -23,6 +24,7 @@ function Anchor(props: ComponentPropsWithoutRef<"a">) {
 }
 
 export const mdxComponents = {
+  RustOwnershipChallenge,
   h1: (props: ComponentPropsWithoutRef<"h1">) => (
     <h2
       {...props}
